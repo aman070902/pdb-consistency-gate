@@ -1,0 +1,256 @@
+PDB CONSISTENCY GATE    /    SCIENTIFIC METHODS AND REPRODUCIBILITY AUDIT
+Aman Verma    |    16 December 2026    |    Independent software pilot
+
+RESEARCH QUESTION
+Does pairing equivalent values improve local models' ability to identify edits in XML and mmCIF validation-report excerpts? Once software locates the evidence, can a model express it accurately and suggest a useful check for a curator?
+
+AUDIT CONCLUSION
+All 14 original score rows reproduced from the saved answers. No missing or truncated detection output, silent field loss or arithmetic defect explains the low F1 scores. The observed errors arose in the responses under this particular prompt, model build and constrained format. A follow-up probe shows strong sensitivity to the response task. The results do not isolate an intrinsic limitation of either model. The explanation display rate measures the combined editorial policy and model behavior. No independent curator study was documented.
+
+The source bundle preserves every original result and pilot file. The separate audit adds checks, same-seed repeats, a response-format probe and a hosting copy. No result from the probe replaces an original score. The recording is a review of six projected fields per pre-matched record. It cannot establish complete document identity, molecular quality, production readiness or an archive defect.
+
+1  |  DESIGN, INDEPENDENCE AND SCORING
+
+Thirty distinct instances from three entries. Each entry contributed ten instances, five with numerical agreement and five with edits. Eight unmodified projections and seven trailing-zero controls make 15 negatives. Four changes of 0.001, four one-sided omissions, four two-field swaps and three other double edits make 15 positives with 22 altered fields. These counts balance positive and negative records, not field classes or the six types. The raw input is a projection in source order, not a whole file. It omits unrelated fields and record identity. The aligned condition groups by XML field name and standardizes missing markers. The same decimal tokens, supported mappings and decision rules were supplied. The presentation changes order, syntax, spacing, missing-value notation and adjacency together.
+
+Expected outcomes are independent of the comparator in the software sense. The fixed operations in study/make_data.py specify which original tokens to change. Expected names and token pairs are built before rendering edited excerpts. The separate JavaScript baseline replays edited excerpts in copies of the parent files and receives only the excerpts, source coordinates and source descriptions. Tests block access to labels, edit metadata and case type. The model request has no case ID, edit type, expected count, flags, baseline answer or peer response. Narration is a separate post-detection task and intentionally receives verified findings. Reconstructing the answer key from original reports and the constant plan confirmed all named fields. There was no independent human annotation, external preregistration or independent sample design. Both checks assume the same field definitions. The parser has access to report context and a known mapping. It is a reference for this task rather than an equal-input language-model competitor. The same parser result is displayed under both representations.
+
+A positive is a named record-field pair. Each unique predicted name in the expected set is one TP. Each extra name is one FP. Each omitted name is one FN. Precision = TP / (TP + FP). Recall = TP / (TP + FN). F1 = 2 TP / (2 TP + FP + FN). Zero denominators are undefined. F1 can still be zero if FN is positive and no flags were made. Micro counts pool all 180 comparisons per reader and condition. A union requires one vote, a majority two and unanimity three. An equal case with any flags is one case-level false alarm. A changed case with no flags is one wholly missed case. Detection evaluates field names. Literal extraction separately tests 360 ordered strings including signs, trailing zeros and side-specific missing markers. The study calls a flag unsupported if it points to an equal field or gives incorrect decimal evidence, including the wrong missing side. Each such flag is counted once. Empty lists cannot produce this type of unsupported claim.
+
+The new independent.py reads raw responses and the constant plan without importing the original scorer. It parses the saved JSON, reconstructs the field sets and vote rules, and compares them with the published results. Independent checks of the report inventory use Python ElementTree and Gemmi.
+
+Independent replay | Original 30-case study
+
+The script reads the constant edit plan without running its code, checks six source hashes and reconstructs 30 unique parent-to-detail joins using eight XML/mmCIF identity fields. Applying the planned operations to public tokens reproduces all 22 field labels. Every baseline value and finding agrees. Both prompts contain the same 360 value slots after normalization of missing markers.
+
+Micro scores use 180 case-field pairs. Precision is undefined when there are no positive predictions. A dash denotes that case.
+
+Input     Reader          TP    FP    FN  Precision   Recall       F1
+raw       parser          22     0     0     1.0000   1.0000   1.0000
+raw       llama            7    27    15     0.2059   0.3182   0.2500
+raw       qwen             0     0    22          -   0.0000   0.0000
+raw       granite          0     0    22          -   0.0000   0.0000
+raw       union            7    27    15     0.2059   0.3182   0.2500
+raw       majority         0     0    22          -   0.0000   0.0000
+raw       unanimous        0     0    22          -   0.0000   0.0000
+aligned   parser          22     0     0     1.0000   1.0000   1.0000
+aligned   llama           21    16     1     0.5676   0.9545   0.7119
+aligned   qwen             3     8    19     0.2727   0.1364   0.1818
+aligned   granite          0     0    22          -   0.0000   0.0000
+aligned   union           22    23     0     0.4889   1.0000   0.6567
+aligned   majority         2     1    20     0.6667   0.0909   0.1600
+aligned   unanimous        0     0    22          -   0.0000   0.0000
+
+All raw answers parsed directly. Every saved field set and reported metric above agreed with the replay. Each of the 180 responses was complete and schema-conforming. The reported maxima were 516 input, 173 generated and 620 combined tokens, within the 2,048 context and 320 generation limits. The maximum generated count and maximum context use occurred on different calls. S20 aligned Llama repeated one flag. Counting a named field once avoided double credit.
+
+Why detection failed
+
+Qwen issued no raw flags. It returned identical XML and mmCIF arrays on 26 of 30 raw cases and omitted six real edits despite copying both tokens exactly. Aligned Qwen copied 342 of 360 slots exactly but missed 13 changes with both source tokens copied correctly. In S27 it flagged rsr while reversing which format contained the missing value.
+
+Granite issued no flags in either condition. Its own arrays differed on 16 raw and 26 aligned cases. Five incorrect raw XML arrays followed the source attribute order instead of the requested answer order. In 24 of 30 aligned rows the first four reported XML tokens matched the first two interleaved XML/mmCIF pairs and differed from the correct XML sequence. In seven of those rows the pattern extended through all six tokens. These patterns are consistent with ordering errors. The captures do not identify an internal cause.
+
+Diagnostic only | Comparing the returned arrays with decimal arithmetic
+
+This post-hoc comparison does not change any official score. The task asked each model to declare the differences itself. Rechecking the copied numbers separately distinguishes extraction errors from failures to name fields.
+
+Input     Reader          TP    FP    FN  Exact copies   Empty flags   Exact edited pairs missed
+raw       llama           18     1     4     352/360         21/30           11/17
+raw       qwen             6     0    16     336/360         30/30            6/6
+raw       granite         15    28     7     303/360         30/30            6/6
+aligned   llama           20    10     2     346/360         11/30            0/18
+aligned   qwen            17     0     5     342/360         26/30           13/15
+aligned   granite         19    98     3     216/360         30/30            7/7
+
+The last column counts changed fields whose two exact tokens were copied but whose names the model failed to flag. The denominator is all changed fields with both source tokens copied exactly. Position matches describe outputs. They cannot establish internal copying strategies. These results describe one prompt, grammar and model build per condition. A separate scoring script verifies arithmetic. Independent human annotation and external replication remain open.
+
+Additional checks against the source receipts
+Condition   Model        Exact copies   Supported   Unsupported   Median ms   P95 ms
+raw         llama        352/360            6            28     3901.49   5245.26
+raw         qwen         336/360            0             0     1454.00   1570.37
+raw         granite      303/360            0             0     1943.40   1989.40
+aligned     llama        346/360           18            19     3954.90   4337.69
+aligned     qwen         342/360            2             9     1202.14   2141.23
+aligned     granite      216/360            0             0     1723.07   1806.27
+
+Latency is elapsed time for a warmed local chat request, including tokenization, generation, response handling and any residual loading. It excludes input preparation, voting, comparison and subsequent narration. The p95 is nearest rank. No live ensemble latency was measured.
+
+S04, 1AKI. For rsr, Llama copied XML 0.055 and mmCIF 0.054, omitted the raw flag and then identified it in the aligned input. S11, 1EJG. Aligned Qwen correctly transcribed rscc 0.917 versus 0.918 and rsr 0.118 versus 0.117, yet declared no changes. S27, 1GFL. Qwen identified rsr but reversed the missing side and added rsrz. This explains why the aligned union's extra true positive does not establish a correct account of the evidence.
+
+2  |  RUN CONFIGURATION AND RESPONSE REQUIREMENTS
+
+Apple M3 Pro, Metal backend. Ollama reported 28.1 GiB of GPU-accessible memory. macOS 27.2.1, Python 3.14.4, Node.js 24.3.0, optional audit with Gemmi 0.7.5. Runtime Ollama 0.12.6.
+Main detection started 2026-12-16T13:59:39.536163+00:00 and ended 2026-12-16T14:07:04.047114+00:00.
+Narration started 2026-12-16T14:07:05.756124+00:00 and ended 2026-12-16T14:07:43.816276+00:00.
+Audit requests spanned 2026-12-16T14:20:06.007319+00:00 through 2026-12-16T14:24:17.520617+00:00.
+
+llama3.1:latest  |  Meta-Llama-3.1 Instruct  |  8,030,261,312 parameters  |  GGUF Q4_K_M
+Model SHA-256     46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e
+Template SHA-256  948af2743fc78a328dcb3b0f5a31b3d75f415840fdb699e8b1235978392ecf85
+Metadata context 131,072 tokens. Audit loaded context 2,048.
+
+qwen2.5-coder:1.5b  |  Qwen2.5-Coder Instruct  |  1,543,714,304 parameters  |  GGUF Q4_K_M
+Model SHA-256     d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668
+Template SHA-256  1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320
+Metadata context 32,768 tokens. Audit loaded context 2,048.
+
+granite3.3:2b  |  granite-3.3 instruct  |  2,533,539,840 parameters  |  GGUF Q4_K_M
+Model SHA-256     07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947
+Template SHA-256  3da071a01bbe5a1aa1e9766149ff67ed2b232f63d55e6ed50e3777b74536a67f
+Metadata context 131,072 tokens. Audit loaded context 2,048.
+
+The Granite 2B tag refers to a model with about 2.53 billion stored parameters. A tag alone, especially latest, is insufficient to identify the build. Original list metadata, runtime and model digests were checked against the repeat environment. Full templates and default instructions were inspected during the repeat. The public version of audit/repeat_capture.json includes their SHA-256 fingerprints, stop settings, model details and loaded context receipts under models, then the model key, then meta or loaded. It omits vendor template text and default system strings. User and study instructions, settings and all experimental responses are preserved. Offline replay verifies the saved fingerprints against the recorded references. To compare actual template bytes, the optional fresh-inference script hashes the matching local model assets before it submits any cases. The original run retained request messages and model digests, without a separately captured rendered token stream. The alias and build checks support reconstruction without proving every internal token or server default.
+
+All main requests used Ollama POST /api/chat, a system message followed by one user message, stream false, keep_alive 5m, temperature 0, seed 42 and num_ctx 2048. Detection used num_predict 320. Narration used num_predict 105. Other settings used runtime and model defaults. The three native templates differ. Llama uses header roles. Qwen uses its chat branch with system and user role markers. Its built-in generic instruction applies only if no explicit system message is supplied. Granite collects the system role from the message list. No tools, conversation history or extra examples were supplied. Template inspection and token counts give no indication that a role was lost. There was no independent token-level capture of the original inference engine.
+
+Version-pinned runtime references
+https://github.com/ollama/ollama/blob/v0.12.6/server/routes.go#L1844-L1867
+https://github.com/ollama/ollama/blob/v0.12.6/template/template.go#L241-L261
+https://github.com/ollama/ollama/blob/v0.12.6/template/template.go#L336-L349
+
+One scored request per case, model and condition produced 180 answers. Condition order alternated by case and model, with models sequential and one unscored warm-up each. There were no retries of scored outputs. Fifteen independent Llama calls produced one note each for the 15 edited records after detection. A separate dummy interface check and an interrupted earlier format pilot were excluded. Two pilot cases had complete pairs of responses under a looser string schema. All three instance-51 records were removed before the final run and replaced by instance 40 for each entry. The alternate pilot sample and outputs are preserved under study/pilot. The original experiment was a single pass. See section 3 for the new runs.
+
+The constrained detector must copy six ordered XML strings and six ordered mmCIF strings. The grammar permits a decimal string or MISSING and requires a list of zero through six allowed field names. It permits an empty list even when copied numbers differ and cannot enforce correct side, order, equality, truth or unique names. The scorer uses the actual declared set. A missed declaration is a model response failure for this task. The schema makes silence easy and multiple operations compete for one answer. This is a methodological sensitivity. It does not establish a parser bug, a specific decoding mechanism or a general inability to compare numbers.
+
+3  |  NEW SAME-SEED REPLAYS AND RESPONSE-FORMAT PROBE
+
+Selection    S01, S02, S03, S04, S05, S06, S07, S11. First two unmodified, first two format controls and first of each of the four change types in original ID order. Selected for coverage after the full run was available.
+The subset spans all three entries, four negative and four positive records, with six edited fields. Each model repeated both inputs once on the same Mac with matched digests, same settings and one fresh warm-up. All 48 response content strings, decoded objects, named-field sets, extracted values and input token counts matched their originals. Timestamps and latency are excluded from that comparison. The repeat loop paused before any Granite requests to reconcile a packaging-only metadata difference between Ollama's list and show endpoints. The full digest and all non-path details matched. Resume skipped the completed models. No scored answer was discarded. The 15 explanation drafts were not rerun.
+
+A second, exploratory probe used the same eight cases for Qwen and Granite. We replaced the variable-length list with one required boolean per field. One corresponding sentence and the output schema changed together. This accounts for 32 more inference calls. Four additional dummy copying controls tested the original schema with an empty list and a nonempty list for each model. Both models copied both controls exactly. These controls test representability, not spontaneous detection. No reference flags entered the case prompts. The 84 new audit calls exclude three warm-ups. Only the 48 exact replays test consistency.
+
+Subset only    Input      Output         TP   FP   FN       F1    Exact sets / 8
+llama          raw        original        1    9    5   0.1250           3
+llama          raw        repeat          1    9    5   0.1250           3
+llama          aligned    original        6    2    0   0.8571           7
+llama          aligned    repeat          6    2    0   0.8571           7
+qwen           raw        original        0    0    6   0.0000           4
+qwen           raw        repeat          0    0    6   0.0000           4
+qwen           raw        boolean         5   23    1   0.2941           0
+qwen           aligned    original        0    3    6   0.0000           4
+qwen           aligned    repeat          0    3    6   0.0000           4
+qwen           aligned    boolean         6    3    0   0.8000           6
+granite        raw        original        0    0    6   0.0000           4
+granite        raw        repeat          0    0    6   0.0000           4
+granite        raw        boolean         3   18    3   0.2222           1
+granite        aligned    original        0    0    6   0.0000           4
+granite        aligned    repeat          0    0    6   0.0000           4
+granite        aligned    boolean         5   12    1   0.4348           0
+
+Under the revised task, aligned Qwen found six edits with three false flags. Aligned Granite found five with twelve false flags. Raw Qwen and Granite produced 23 and 18 false flags respectively. The differences support sensitivity to elicitation. The probe changed two factors, used a small post-hoc sample, always followed the original format and had no held-out confirmation. Reproducible text on one machine and one seed says little about other seeds, hardware, backends or future model builds. Preserve the original scores.
+
+4  |  SOURCE, MAPPING AND REVISION AUDIT
+
+Official field definitions and report compatibility
+Independent check of the December 16, 2026 study capture
+
+All six concepts are documented in the wwPDB XML schema and the validation report dictionary. Four have explicit XML aliases. EDIAm and OPIA have corresponding official definitions and matching observed values, but their dictionary frames do not specify XML aliases. Treat those two as supported interpretations. A claim that wwPDB formally supplies all six cross-format mappings would overstate the evidence.
+
+XML ModelledSubgroup      mmCIF density column   Evidence
+NatomsEDS                 natoms_eds             Explicit alias, EDS atom count
+rscc                      RSRCC                  Explicit alias, real-space correlation
+rsr                       RSR                    Explicit alias, real-space R value
+rsrz                      RSRZ                   Explicit alias, standardized RSR
+EDIAm                     EDIAm                  Definition match, residue aggregate
+OPIA                      OPIA                   Definition match, percentage metric
+
+The aliases cite XML V6.00. All six optional attributes were checked against the declared V6.06 schema. EDIAm and OPIA were added in XML V6.03 and dictionary 0.065. The official dictionary marks pdbx_vrpt_model_instance_density deprecated from 0.064. The archived reports actually contain that category. This audit makes no assumption about its map-fitting successor. The dictionary reference 0.072 dates to November 16, 2026, after the March reports. The mmCIF files do not declare a generating dictionary version.
+
+Entry   Structure revision     Created UTC          Shared versions    Complete / paired
+1AKI    5 on 2024-11-20         2026-03-09 16:56     6 of 6             129 / 207
+1EJG    6 on 2024-10-30         2026-03-10 06:01     5 of 5              62 / 66
+1GFL    5 on 2024-10-23         2026-03-10 01:52     6 of 6             460 / 760
+
+The three pairs are compatible for this six-field exercise. Independent XML and mmCIF reads confirmed matching entry IDs, structure revision numbers and dates, deposition dates and report creation times to the minute. The dictionary specifies GMT for mmCIF report creation. Pipeline 2.49, EDS 3.0, density fitness 1.0.12 and CCP4 9.0.010 (Gargrove) agreed. All 17 shared software rows had equal versions and mmCIF success flags Y. Neither 1EJG file listed dcc.
+
+Provenance limits
+Each XML lists validation-pack, buster-report and mogul with unknown versions outside the shared software rows. Attempted step lists also differ in every pair. Only XML lists mogul and buster-report there, while only mmCIF lists validation_schema, writecif and writepdf. The extended-ID strings have different forms. The baseline checks fields useful for pairing, without requiring identical processing histories. A common job ID and full schema conformance remain unverified. The version and layout checks are tailored to these snapshots.
+
+Scope and selection
+Before injecting any changes, the independent join found 1,033 uniquely paired records. The six fields supplied 5,796 exact, nonmissing token pairs. Another 402 slots lacked a value on both sides. No one-sided or conflicting values appeared in this inventory. In 378 rows rsrz was unavailable, and four rows lacked a density detail record. Of the 651 complete rows, the experiment selected 30 by identifier and left 621 unselected. Synthetic omissions test one-sided missing values. This design cannot estimate the prevalence of natural discrepancies or evaluate matching across incompatible reports.
+
+Official references
+https://www.wwpdb.org/validation/schema/wwpdb_validation_v6.06.xsd
+https://mmcif.wwpdb.org/dictionaries/ascii/mmcif_pdbx_vrpt.dic
+https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_vrpt.dic/Index/
+https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_vrpt.dic/Categories/pdbx_vrpt_model_instance_density.html
+https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_vrpt.dic/Items/_pdbx_vrpt_summary.report_creation_date.html
+
+field_evidence.json contains six direct item links, the two official document hashes, line offsets, source report links and checksums, version evidence and the independent offline replay code.
+
+5  |  EXPLANATION SCREENING AND CASE REVIEW
+
+Explanation audit | 15 recorded Llama 3.1 drafts
+
+The original report displayed 1 of 15 drafts. All 15 were valid JSON, stopped normally and fit the word and sentence limits. Ten failed the no-digit rule. S27 also omitted the field name. All 20 quoted numbers occur in the supplied evidence. Four of the five rule survivors were withheld editorially.
+
+Primary reason for each of the 14 rejections, assigned retrospectively
+6 factual contradictions  |  1 unsupported schema reference  |  3 ambiguous or incomplete accounts  |  4 numeric repetitions
+No draft made an unsupported scientific interpretation or included an incorrect external citation. No inline citation was required. Two drafts invoked an unsupplied “source” attribute. These schema references are distinct from citations.
+
+The only displayed note, S02, described the missing side correctly but offered no reviewer check. Five drafts omitted a check, seven gave generic advice and three misdirected the check. A stricter requirement for a specific, grounded review action would admit none. This diagnostic preserves the original display decisions.
+
+First blocking stage and independent observations
+S02 | displayed | absent check | Correctly places the missing EDIAm value on the mmCIF side. No review action is proposed.
+S04 | automatic | numeric repetition | generic check | Quotes both correct numbers. Emphasizes capitalization instead of clearly stating the value change.
+S06 | editorial | factual contradiction | misdirected check | Claims XML rsrz is missing. Both fields are populated and the values cross-match.
+S10 | editorial | ambiguous or incomplete | generic check | Mentions a swap but calls rsr a match. The label correspondence and the unequal values are conflated.
+S11 | editorial | factual contradiction | generic check | Calls rsr a match even though XML and mmCIF contain 0.118 and 0.117.
+S12 | automatic | unsupported schema reference | misdirected check | Quotes correct values, then refers to a named “source” attribute outside the supplied evidence.
+S14 | automatic | factual contradiction | absent check | Claims EDIAm is missing in mmCIF. The two fields actually exchange values. Also repeats numbers.
+S16 | automatic | numeric repetition | generic check | Correctly identifies missing XML rsrz but repeats the mmCIF value.
+S18 | automatic | factual contradiction | absent check | Says the OPIA names differ. Both names are OPIA. All four quoted numbers match the evidence.
+S20 | automatic | numeric repetition | generic check | Correctly identifies missing XML NatomsEDS but repeats the mmCIF count.
+S21 | automatic | ambiguous or incomplete | absent check | Quotes correct rscc values. The account of the exchange leaves the two-field relationship unclear.
+S22 | automatic | factual contradiction | absent check | Claims EDIAm is missing in mmCIF. It is present as 1.054. Also repeats numbers.
+S25 | automatic | numeric repetition | generic check | Correctly states the rsrz difference but copies both signed values.
+S27 | automatic | ambiguous or incomplete | generic check | Gets the missing side right but uses xmlToken and cifToken in place of rsr. Also repeats a value.
+S29 | editorial | factual contradiction | misdirected check | Claims OPIA changed names when only its value changed. Also invokes an unsupplied “source” attribute.
+
+How to interpret the audit
+• One Llama draft per case with verified differences. The explanation stage saw the differing fields, paired tokens and definition paraphrases after detection. Neither a source URL nor an in-text citation was requested.
+• The automatic screen parses the note, checks normal completion, rejects any decimal digit or more than 42 whitespace-separated words, compares case-sensitive names from the six-field vocabulary, and scans for selected interpretation words and a missing-value cue when needed. A cue does not establish the missing side.
+• The original second gate requires the stored editorial decision display. A rule failure alone blocks a draft even when an editorial rationale also exists. Only the first blocking stage is counted for each rejection.
+• The two gates do not document independent human, blinded or expert review. The retrospective audit is an AI-assisted rereading with access to the original decisions. The evidence checks and rule replay are programmatic. The primary diagnoses and action labels are explicit case annotations, not a newly validated rubric.
+• Each rejected note receives one primary retrospective reason, prioritizing explicit contradictions, then unsupported named attributes, then material ambiguity or omission, then repeated numbers. Secondary flags may overlap. A count of repeated digits alone cannot measure factual accuracy.
+• A specific check should identify what to inspect in a real, supplied field. Boilerplate to check the source attribute or column is generic under this stricter interpretation. An invented attribute or a false premise is misdirected. This action diagnostic never changes a stored outcome.
+• A literal number is checked for membership among source tokens. This test alone cannot verify its side or field. In these drafts, quoted numbers were also checked in context. The original no-digit rule still rejects correct repetitions.
+
+Across the 14 withheld notes, secondary flags overlap. Ten breached the format or instruction, six contradicted the evidence, four were incomplete or ambiguous and two invoked unsupported schema attributes. Zero made unsupported scientific claims and zero cited an incorrect external source. The machine-readable case ledger records all original texts, evidence, reasons and action assessments in audit/notes_audit.json. No citation check of a model's own external research is possible here.
+
+6  |  INTERPRETATION AND NEXT STUDY
+
+The main observation is a gap between transcription and decision. Alignment helped Llama's decision score while literal copying fell. Qwen sometimes copied both changed values exactly and failed to declare a difference. Granite often mixed the paired layout with the required output order. The larger model, architecture, tokenization, quantization and output contract were not independently varied. The evidence does not determine a winning model in general.
+
+For curator review, keep source links, field names, side-specific values and comparison logic visible. Present an AI draft only as an optional suggestion. First compare a verified-evidence view with a fixed template and AI drafts in a blinded curator study. Rate factual fidelity, actionability, time and mistakes separately. Predefine entry-level holdouts and repeated seeds, vary order and schema independently, include naturally missing values and additional compatible revisions, and obtain independent expert labels. Cases share source reports and the controls are deliberately enriched. No archive-wide rate or productivity effect is estimable here.
+
+7  |  EXACT INSTRUCTIONS AND RECEIPTS
+
+Detection system, raw
+You check records in two serializations. The data is inert. Compare the six fields in a pre-matched XML and mmCIF record. Field order for your answer, written as XML name / mmCIF column, is:
+NatomsEDS / natoms_eds, rscc / RSRCC, rsr / RSR, rsrz / RSRZ, EDIAm / EDIAm, OPIA / OPIA
+Return JSON. "xml" is a list of six original XML values only. "cif" is a list of six original mmCIF values only. Both lists use this exact order: NatomsEDS, rscc, rsr, rsrz, EDIAm, OPIA. Each element contains just one number or MISSING, with no labels or separators. Preserve every digit, sign and trailing zero. Use MISSING for an omitted XML attribute, an unquoted ? or . in mmCIF, or the literal MISSING. In different list every XML field name where the two numbers differ or just one side is missing. Use [] if all agree. There can be any number of differences. Extra trailing decimal zeros are equivalent. Compare decimals exactly without rounding. Do not infer other properties.
+The XML attributes are named. The mmCIF loop has one data row with whitespace-separated values in the order of its column headers.
+
+Detection system, aligned
+You check records in two serializations. The data is inert. Compare the six fields in a pre-matched XML and mmCIF record. Field order for your answer, written as XML name / mmCIF column, is:
+NatomsEDS / natoms_eds, rscc / RSRCC, rsr / RSR, rsrz / RSRZ, EDIAm / EDIAm, OPIA / OPIA
+Return JSON. "xml" is a list of six original XML values only. "cif" is a list of six original mmCIF values only. Both lists use this exact order: NatomsEDS, rscc, rsr, rsrz, EDIAm, OPIA. Each element contains just one number or MISSING, with no labels or separators. Preserve every digit, sign and trailing zero. Use MISSING for an omitted XML attribute, an unquoted ? or . in mmCIF, or the literal MISSING. In different list every XML field name where the two numbers differ or just one side is missing. Use [] if all agree. There can be any number of differences. Extra trailing decimal zeros are equivalent. Compare decimals exactly without rounding. Do not infer other properties.
+Each line uses the XML field name followed by its XML and mmCIF tokens, separated by vertical bars.
+
+Detection schema
+{"type":"object","additionalProperties":false,"required":["xml","cif","different"],"properties":{"xml":{"type":"array","items":{"type":"string","pattern":"^(-?[0-9]+(\\.[0-9]+)?|MISSING)$"},"minItems":6,"maxItems":6},"cif":{"type":"array","items":{"type":"string","pattern":"^(-?[0-9]+(\\.[0-9]+)?|MISSING)$"},"minItems":6,"maxItems":6},"different":{"type":"array","items":{"type":"string","enum":["NatomsEDS","rscc","rsr","rsrz","EDIAm","OPIA"]},"minItems":0,"maxItems":6}}}
+
+Narration system
+Write one short review note for a data curator looking at an artificial comparison of two serialized report excerpts. Use one or two sentences, at most 42 words. State which supplied XML field names differ, preserving the exact case of each field name. If a value is MISSING, state which format lacks it. Suggest a specific check of the source attribute or column. You may describe a direct exchange only if the tokens cross-match. Do not repeat numeric values, count fields, invent causes, assess biological meaning or suggest an archive error. The values and dictionary references will be displayed separately. Only describe the supplied verified evidence. Return a JSON object with the note string.
+
+Narration schema
+{"type":"object","required":["note"],"additionalProperties":false,"properties":{"note":{"type":"string"}}}
+
+All 60 user payloads are in study/inference.json under prompts, indexed by case and condition. The shared system strings, schema, options, unmodified responses and timing receipts are in the same file. All 15 narration user messages and original outputs are in study/explanations.json. The audit file repeat_capture.json includes original and diagnostic prompts, diagnosticSystem, diagnosticSchema, exact outputs, boolean outputs and controls. The report dictionary links and paraphrases are in study/dictionary.json. Run the checks in READ-AUDIT-FIRST.txt in the extracted source package. All paths here are relative to that package.
+
+63a2e1f1d7e0545f5238873012eba00a5e453ed39faf751095930960aaa95d3d  study/dataset.json
+9f2429253c6e19af7f15ed71589e9c6994b89a19bc85cee07a7df6497b926ea3  study/inference.json
+e44e63d6ff432ce5224b8d55671c4597872e3893b7f71b814064001e1c08ad64  study/explanations.json
+bd2038533ed7dacafef4576218cb826e303691f05b852b369daa89e56086ea5f  study/results.json
+850316a3bedc27e381271f7052f27d64d50d3f95dd22f899032213d3f0de3efe  audit/repeat_capture.json
+cf581a830375c36400bff30987ae6cba223b7a8aaae0d9c92b35d868ce22bfb8  audit/site/index.html

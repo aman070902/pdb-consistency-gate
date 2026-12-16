@@ -1,0 +1,332 @@
+{
+  "subset": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S11"
+  ],
+  "selection": "First two unmodified, first two format controls and first of each of the four change types in original ID order. Selected for coverage after the full run was available.",
+  "models": {
+    "llama": {
+      "modes": {
+        "raw": {
+          "original": {
+            "n": 8,
+            "tp": 1,
+            "fp": 9,
+            "fn": 5,
+            "f1": 0.125,
+            "exactCases": 3,
+            "invalid": 0
+          },
+          "repeat": {
+            "n": 8,
+            "tp": 1,
+            "fp": 9,
+            "fn": 5,
+            "f1": 0.125,
+            "exactCases": 3,
+            "invalid": 0
+          },
+          "agreements": {
+            "byteSame": 8,
+            "objectSame": 8,
+            "setSame": 8,
+            "extractionSame": 8,
+            "inputCountSame": 8,
+            "n": 8
+          },
+          "differences": {
+            "S01": [],
+            "S02": [],
+            "S03": [],
+            "S04": [],
+            "S05": [],
+            "S06": [],
+            "S07": [],
+            "S11": []
+          }
+        },
+        "aligned": {
+          "original": {
+            "n": 8,
+            "tp": 6,
+            "fp": 2,
+            "fn": 0,
+            "f1": 0.8571428571428571,
+            "exactCases": 7,
+            "invalid": 0
+          },
+          "repeat": {
+            "n": 8,
+            "tp": 6,
+            "fp": 2,
+            "fn": 0,
+            "f1": 0.8571428571428571,
+            "exactCases": 7,
+            "invalid": 0
+          },
+          "agreements": {
+            "byteSame": 8,
+            "objectSame": 8,
+            "setSame": 8,
+            "extractionSame": 8,
+            "inputCountSame": 8,
+            "n": 8
+          },
+          "differences": {
+            "S01": [],
+            "S02": [],
+            "S03": [],
+            "S04": [],
+            "S05": [],
+            "S06": [],
+            "S07": [],
+            "S11": []
+          }
+        }
+      },
+      "controls": []
+    },
+    "qwen": {
+      "modes": {
+        "raw": {
+          "original": {
+            "n": 8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "repeat": {
+            "n": 8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "agreements": {
+            "byteSame": 8,
+            "objectSame": 8,
+            "setSame": 8,
+            "extractionSame": 8,
+            "inputCountSame": 8,
+            "n": 8
+          },
+          "differences": {
+            "S01": [],
+            "S02": [],
+            "S03": [],
+            "S04": [],
+            "S05": [],
+            "S06": [],
+            "S07": [],
+            "S11": []
+          },
+          "boolean": {
+            "n": 8,
+            "tp": 5,
+            "fp": 23,
+            "fn": 1,
+            "f1": 0.29411764705882354,
+            "exactCases": 0,
+            "invalid": 0
+          }
+        },
+        "aligned": {
+          "original": {
+            "n": 8,
+            "tp": 0,
+            "fp": 3,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "repeat": {
+            "n": 8,
+            "tp": 0,
+            "fp": 3,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "agreements": {
+            "byteSame": 8,
+            "objectSame": 8,
+            "setSame": 8,
+            "extractionSame": 8,
+            "inputCountSame": 8,
+            "n": 8
+          },
+          "differences": {
+            "S01": [],
+            "S02": [],
+            "S03": [],
+            "S04": [],
+            "S05": [],
+            "S06": [],
+            "S07": [],
+            "S11": []
+          },
+          "boolean": {
+            "n": 8,
+            "tp": 6,
+            "fp": 3,
+            "fn": 0,
+            "f1": 0.8,
+            "exactCases": 6,
+            "invalid": 0
+          }
+        }
+      },
+      "controls": [
+        {
+          "desired": [],
+          "observed": [],
+          "exact": true
+        },
+        {
+          "desired": [
+            "rsr"
+          ],
+          "observed": [
+            "rsr"
+          ],
+          "exact": true
+        }
+      ]
+    },
+    "granite": {
+      "modes": {
+        "raw": {
+          "original": {
+            "n": 8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "repeat": {
+            "n": 8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "agreements": {
+            "byteSame": 8,
+            "objectSame": 8,
+            "setSame": 8,
+            "extractionSame": 8,
+            "inputCountSame": 8,
+            "n": 8
+          },
+          "differences": {
+            "S01": [],
+            "S02": [],
+            "S03": [],
+            "S04": [],
+            "S05": [],
+            "S06": [],
+            "S07": [],
+            "S11": []
+          },
+          "boolean": {
+            "n": 8,
+            "tp": 3,
+            "fp": 18,
+            "fn": 3,
+            "f1": 0.2222222222222222,
+            "exactCases": 1,
+            "invalid": 0
+          }
+        },
+        "aligned": {
+          "original": {
+            "n": 8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "repeat": {
+            "n": 8,
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "f1": 0.0,
+            "exactCases": 4,
+            "invalid": 0
+          },
+          "agreements": {
+            "byteSame": 8,
+            "objectSame": 8,
+            "setSame": 8,
+            "extractionSame": 8,
+            "inputCountSame": 8,
+            "n": 8
+          },
+          "differences": {
+            "S01": [],
+            "S02": [],
+            "S03": [],
+            "S04": [],
+            "S05": [],
+            "S06": [],
+            "S07": [],
+            "S11": []
+          },
+          "boolean": {
+            "n": 8,
+            "tp": 5,
+            "fp": 12,
+            "fn": 1,
+            "f1": 0.43478260869565216,
+            "exactCases": 0,
+            "invalid": 0
+          }
+        }
+      },
+      "controls": [
+        {
+          "desired": [],
+          "observed": [],
+          "exact": true
+        },
+        {
+          "desired": [
+            "rsr"
+          ],
+          "observed": [
+            "rsr"
+          ],
+          "exact": true
+        }
+      ]
+    }
+  },
+  "totals": {
+    "byteSame": 48,
+    "objectSame": 48,
+    "setSame": 48,
+    "extractionSame": 48,
+    "inputCountSame": 48,
+    "n": 48
+  }
+}
