@@ -119,15 +119,6 @@ html{scroll-padding-top:16px}body{font-size:16px}main,.top{width:min(93%,1190px)
 <div id="chart" class="chart" role="group" aria-label="Original benchmark, raw and aligned field detection F1"></div></div>
 <div class="byline"><div><strong>Aman Verma</strong> <span>MS Computer Science, Washington University in St. Louis</span></div>
 <nav aria-label="Author and study links"><a href="https://amanverma07.vercel.app/">Portfolio</a><a href="https://github.com/aman070902">GitHub</a><a href="research-summary.pdf" download>Summary PDF</a></nav></div>
-<section class="highlights" aria-label="Benchmark and exploratory results">
-<div><div class="kicker">Original benchmark · 30 cases</div><h2>Copying both values was no guarantee</h2>
-<p>On aligned inputs, Qwen copied 342 of 360 values exactly. It still missed 13 edits for which it had copied both values correctly.</p>
-<p>The <b>parser caught all 22 edits</b> with zero false positives. Taking any model’s flag also caught all 22, but added 23 false positives. Requiring a majority caught just two edits and raised one false alarm.</p></div>
-<div class="probe"><div class="kicker">Exploratory follow-up · 8 of the same cases</div><h2>Qwen’s aligned F1 rose from 0% to 80%</h2>
-<p>On this subset, asking for one yes/no decision per field helped Qwen flag six edits, with three false positives. Granite reached 43.5% F1 with 12 false positives.</p>
-<p>Both the prompt and response schema changed. The eight cases were selected after the benchmark. All 48 same-seed repeats using the original format matched the earlier answers exactly.</p></div>
-<div class="screening"><strong>Explanation audit</strong><p>Only 1 of 15 Llama drafts passed both screens. Ten repeated numbers from the evidence and four more were withheld editorially. Even the displayed draft omitted a requested review action. No independent human review was documented.</p></div>
-</section>
 <section id="coordinate-views" class="molecule-section" aria-labelledby="coordinate-title">
  <div class="molecule-head">
   <div><div class="kicker">A molecular view · PDB entry 1AKI</div>
@@ -155,6 +146,16 @@ html{scroll-padding-top:16px}body{font-size:16px}main,.top{width:min(93%,1190px)
  </div>
  <div class="molecule-note" id="molecule-status" role="status">Loading interactive structures when visible…</div>
 </section>
+<section class="highlights" aria-label="Benchmark and exploratory results">
+<div><div class="kicker">Original benchmark · 30 cases</div><h2>Copying both values was no guarantee</h2>
+<p>On aligned inputs, Qwen copied 342 of 360 values exactly. It still missed 13 edits for which it had copied both values correctly.</p>
+<p>The <b>parser caught all 22 edits</b> with zero false positives. Taking any model’s flag also caught all 22, but added 23 false positives. Requiring a majority caught just two edits and raised one false alarm.</p></div>
+<div class="probe"><div class="kicker">Exploratory follow-up · 8 of the same cases</div><h2>Qwen’s aligned F1 rose from 0% to 80%</h2>
+<p>On this subset, asking for one yes/no decision per field helped Qwen flag six edits, with three false positives. Granite reached 43.5% F1 with 12 false positives.</p>
+<p>Both the prompt and response schema changed. The eight cases were selected after the benchmark. All 48 same-seed repeats using the original format matched the earlier answers exactly.</p></div>
+<div class="screening"><strong>Explanation audit</strong><p>Only 1 of 15 Llama drafts passed both screens. Ten repeated numbers from the evidence and four more were withheld editorially. Even the displayed draft omitted a requested review action. No independent human review was documented.</p></div>
+</section>
+
 <div class="benchhead" id="results"><div class="kicker">Original benchmark · Recorded results</div><h2>Six fields, two ways to read them</h2><p>Three models each read 30 pre-matched XML and mmCIF excerpts in source order and as labeled pairs. Fifteen cases were numerically equivalent. The other 15 contained 22 planned edits. The parser was scored against an independent edit plan.</p></div>
 <div class="spread" id="context"><div><h2 id="condition"></h2><p id="explain" class="fine"></p></div><div class="toggle" role="group" aria-label="Input given to models"><button data-mode="raw" aria-pressed="true">Raw excerpts</button><button data-mode="aligned" aria-pressed="false">Aligned fields</button></div></div>
 <section><div class="scroll" tabindex="0"><table class="score" id="mainList" aria-label="Field detection and case results"></table></div>
