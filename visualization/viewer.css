@@ -1,0 +1,31 @@
+.molecule-section{padding:0;background:#f9fcfb}
+.molecule-head{padding:21px 24px 17px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.molecule-head h2{font:normal clamp(23px,2.1vw,30px)/1.16 var(--serif);letter-spacing:-.5px;margin:4px 0 7px}
+.molecule-head p{max-width:750px;font-size:14px}
+.molecule-actions{display:flex;gap:7px;flex-shrink:0;padding-top:5px}
+.molecule-actions button{min-height:40px}
+.molecule-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px}
+.molecule-card{min-width:0;background:#123942;border:1px solid #29545b;border-radius:12px;overflow:hidden;color:#f2fffb}
+.molecule-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 0;font-size:14px;font-weight:650}
+.molecule-caption small{font-size:11px;font-weight:550;letter-spacing:.65px;text-transform:uppercase;color:#a9d4cb}
+.molecule-stage{height:305px;position:relative;overflow:hidden;touch-action:none}
+.molecule-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.molecule-stage .viewport-3dmol{width:100%;height:100%;position:absolute;inset:0}
+.molecule-label{padding:0 15px 13px;color:#b9d8d4;font-size:12px}
+.molecule-meta{padding:14px 24px 20px;display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
+.molecule-meta p{font-size:12px;line-height:1.55;max-width:790px}
+.molecule-meta a{font-size:12px;white-space:nowrap}
+.molecule-meta details{margin:0;border:0;padding:0;background:transparent;min-width:165px}
+.molecule-meta summary{font-size:12px;padding:0;cursor:pointer;color:var(--teal);font-weight:650}
+.molecule-meta details p{margin-top:8px;max-width:330px}
+.molecule-note{padding:0 24px 15px;color:#526971;font-size:12px}
+.molecule-error{padding:20px 24px;color:#7d3c20;background:#fff4e9}
+@media(max-width:650px){
+ .molecule-head{padding:19px 16px 15px;display:block}
+ .molecule-actions{margin-top:12px}
+ .molecule-panels{grid-template-columns:1fr;gap:10px;padding:0 12px}
+ .molecule-stage{height:250px}
+ .molecule-meta{display:block;padding:13px 16px 16px}
+ .molecule-meta details{margin-top:10px}
+ .molecule-note{padding:0 16px 15px}
+}

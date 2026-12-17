@@ -1,0 +1,13 @@
+{
+  "entry": "1AKI",
+  "xml_atom_records": 1079,
+  "cif_atom_records": 1079,
+  "mismatch_count": 0,
+  "checked": "atom id, group, element, atom name, residue name, chain, sequence, model, XYZ",
+  "coordinate_comparison_only": true,
+  "xml_sha256": "c1c64221ef46cdc5658d991b75e52936285535b6baf92f4dbe48c228b4f20a48",
+  "cif_sha256": "16d16e232218abc7ce6352d76126821c23e7a79d88e1fc709368f269c6762f47",
+  "xml_derived_pdb_sha256": "f9f239e6eb8cea459aeff52a4ab993fe74ff405ec3b58671a21d46aab8cbf7af",
+  "cif_url": "https://files.rcsb.org/download/1AKI.cif",
+  "xml_url": "https://files.rcsb.org/download/1AKI.xml.gz"
+}

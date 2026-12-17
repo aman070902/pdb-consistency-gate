@@ -40,3 +40,9 @@ Open [index.html](index.html) locally or visit the hosted page. It uses embedded
 This small, purposively selected benchmark uses synthetic discrepancies in copies of public report excerpts. Revision checks support the selected comparisons. A common report-generation job remains unconfirmed. The dictionary gives four explicit XML aliases. EDIAm and OPIA rely on corresponding definitions and observed agreement. No inference of archive defects, whole-file equivalence, molecular validity or production readiness is warranted.
 
 Independent research, unaffiliated with RCSB PDB or wwPDB.
+
+## Coordinate visualization
+
+The public site includes two rotating views of the public 1AKI coordinate entry. The left view uses atom records extracted from the PDBML XML coordinate file and converted into PDB format for display. The right uses the PDBx/mmCIF coordinate file. These coordinate files are distinct from the validation reports used in the benchmark. Both views show the protein backbone. Water is included in the source record count but not rendered.
+
+The preprocessing script in `visualization/prepare_data.py` checks atom IDs, selected identity fields and coordinates against the PDBx/mmCIF file using gemmi 0.7.5. It does not compare the full files. `visualization/provenance.json` records counts, source URLs and checksums. Public coordinate files are available under the [wwPDB data policy](https://www.wwpdb.org/about/usage-policies). Structure depositors are D. Carter, J. He, J.R. Ruble and B. Wright. See [RCSB entry 1AKI](https://www.rcsb.org/structure/1AKI). Rendering uses [3Dmol.js](https://3dmol.org/) under the included BSD-3-Clause license.

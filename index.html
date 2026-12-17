@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>PDB Consistency Gate | Aman Verma</title>
+<link rel="stylesheet" href="visualization/viewer.css">
+<script defer src="visualization/3Dmol-min.js"></script>
+<script defer src="visualization/structure-data.js"></script>
+<script defer src="visualization/viewer.js"></script>
+
 <meta name="description" content="A 30-case comparison of local language models and a deterministic parser on six fields from public XML and mmCIF validation reports. Explore the recorded evidence.">
 <meta name="author" content="Aman Verma">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23113e46' rx='9'/%3E%3Cpath d='M9 20l7 7L31 12' stroke='%2381e9c2' stroke-width='4' fill='none'/%3E%3C/svg%3E">
@@ -123,6 +128,33 @@ html{scroll-padding-top:16px}body{font-size:16px}main,.top{width:min(93%,1190px)
 <p>Both the prompt and response schema changed. The eight cases were selected after the benchmark. All 48 same-seed repeats using the original format matched the earlier answers exactly.</p></div>
 <div class="screening"><strong>Explanation audit</strong><p>Only 1 of 15 Llama drafts passed both screens. Ten repeated numbers from the evidence and four more were withheld editorially. Even the displayed draft omitted a requested review action. No independent human review was documented.</p></div>
 </section>
+<section id="coordinate-views" class="molecule-section" aria-labelledby="coordinate-title">
+ <div class="molecule-head">
+  <div><div class="kicker">A molecular view · PDB entry 1AKI</div>
+   <h2 id="coordinate-title">One protein, two coordinate formats</h2>
+   <p>Explore the same lysozyme structure from public PDBML XML and PDBx/mmCIF coordinate files. Drag either model to rotate it.</p>
+  </div>
+  <div class="molecule-actions"><button id="molecule-spin" type="button" disabled>Pause rotation</button><button id="molecule-reset" type="button" disabled>Reset views</button></div>
+ </div>
+ <div class="molecule-panels">
+  <div class="molecule-card"><div class="molecule-caption"><span>PDBML XML</span><small>Coordinate file</small></div>
+   <div class="molecule-stage"><div id="pdbml-viewer" class="viewport-3dmol" role="img" aria-label="Rotating lysozyme structure rendered from XML coordinate records"></div></div>
+   <div class="molecule-label">1AKI · protein backbone · XML-derived coordinates</div>
+  </div>
+  <div class="molecule-card"><div class="molecule-caption"><span>PDBx/mmCIF</span><small>Coordinate file</small></div>
+   <div class="molecule-stage"><div id="mmcif-viewer" class="viewport-3dmol" role="img" aria-label="Rotating lysozyme structure rendered from PDBx mmCIF coordinate records"></div></div>
+   <div class="molecule-label">1AKI · protein backbone · mmCIF coordinates</div>
+  </div>
+ </div>
+ <div class="molecule-meta">
+  <p>These illustrations use <b>coordinate files</b>, not the XML and mmCIF validation reports evaluated below. They provide structural context; they do not show benchmark discrepancies or establish whole-file equivalence.</p>
+  <details><summary>Data, checks and credits</summary>
+   <p>Both public coordinate inputs contain 1,079 atom records, including water. A local check matched atom identifiers, selected identity fields and XYZ coordinates. The XML coordinates were converted to PDB-formatted atom records for display. Only the protein backbone is shown.</p>
+   <p>Entry <a href="https://www.rcsb.org/structure/1AKI">1AKI</a>, deposited by D. Carter, J. He, J.R. Ruble and B. Wright. Source files: <a href="visualization/1aki.xml.gz" download>PDBML XML</a> and <a href="visualization/1aki.cif" download>mmCIF</a>. Viewer: <a href="https://3dmol.org/">3Dmol.js</a> · <a href="visualization/LICENSE-3Dmol.txt">license</a>. <a href="visualization/provenance.json">Checksums and provenance</a>.</p>
+  </details>
+ </div>
+ <div class="molecule-note" id="molecule-status" role="status">Loading interactive structures when visible…</div>
+</section>
 <div class="benchhead" id="results"><div class="kicker">Original benchmark · Recorded results</div><h2>Six fields, two ways to read them</h2><p>Three models each read 30 pre-matched XML and mmCIF excerpts in source order and as labeled pairs. Fifteen cases were numerically equivalent. The other 15 contained 22 planned edits. The parser was scored against an independent edit plan.</p></div>
 <div class="spread" id="context"><div><h2 id="condition"></h2><p id="explain" class="fine"></p></div><div class="toggle" role="group" aria-label="Input given to models"><button data-mode="raw" aria-pressed="true">Raw excerpts</button><button data-mode="aligned" aria-pressed="false">Aligned fields</button></div></div>
 <section><div class="scroll" tabindex="0"><table class="score" id="mainList" aria-label="Field detection and case results"></table></div>
@@ -146,7 +178,7 @@ html{scroll-padding-top:16px}body{font-size:16px}main,.top{width:min(93%,1190px)
 <a href="audit.txt" download><b>Methodology audit</b><span>Text · includes all 15 review decisions</span></a>
 <a href="benchmark.json" download><b>Original benchmark</b><span>JSON · 180 recorded answers</span></a>
 <a href="follow-up.json" download><b>Eight-case follow-up</b><span>JSON · repeat and format comparisons</span></a>
-<a href="source.zip" download><b>Source code and data</b><span>ZIP · scripts, reports and captured results</span></a>
+<a href="source.zip" download><b>Source code and data</b><span>ZIP · original study scripts, reports and results</span></a>
 <a href="https://github.com/aman070902/pdb-consistency-gate"><b>GitHub repository</b><span>Site files and reproduction guide</span></a>
 </div>
 <p class="fine">Official references include the <a href="https://www.wwpdb.org/validation/schema/wwpdb_validation_v6.06.xsd">wwPDB XML schema</a> and <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_vrpt.dic/Index/">validation report dictionary</a>. The source package credits the authors of the public entries under the <a href="https://www.wwpdb.org/about/usage-policies">wwPDB data policy</a>.</p>
